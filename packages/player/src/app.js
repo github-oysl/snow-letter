@@ -33,7 +33,7 @@ export function startPlayer({ loadStory, modelUrl, vision, editor }) {
     sky = $("sky"),
     ctx = sky.getContext("2d"),
     notice = $("notice");
-  const audio = music($("sound"), !studio),
+  const audio = music($("sound"), $("soundtrack"), !studio),
     tau = 2 * Math.PI,
     rand = random(1724);
   const clamp = (n, a = 0, b = 1) => Math.max(a, Math.min(b, n));
@@ -359,7 +359,6 @@ export function startPlayer({ loadStory, modelUrl, vision, editor }) {
     animation = null;
     opening = false;
     selectedAt = performance.now();
-    audio.stage(mode);
     if (mode === 4 && ending) {
       finishAlbum();
       return;
@@ -652,7 +651,6 @@ export function startPlayer({ loadStory, modelUrl, vision, editor }) {
     grip = animation = null;
     opening = armed = false;
     cards.forEach((el) => (el.style.display = "none"));
-    audio.stage(0);
     audio.chime([81, 78, 74]);
     toast("");
     clearCursor();
@@ -680,7 +678,6 @@ export function startPlayer({ loadStory, modelUrl, vision, editor }) {
     if (mode > 4 || goal >= RIDER || ending) {
       $("replay").click();
       phase = mode = goal = 2;
-      audio.stage(2);
       labels();
     } else if (!animation) move(2, SCENE_MS.returnToTree);
   }
@@ -1072,7 +1069,6 @@ export function startPlayer({ loadStory, modelUrl, vision, editor }) {
     elapsed = Number(state.elapsed) || 0;
     if (mode >= RIDER) prepareGift();
     if (mode === RIDER) riderRemaining = Infinity;
-    audio.stage(mode);
     labels();
     standby(state.resumeCamera === true);
     return true;
@@ -1306,7 +1302,6 @@ export function startPlayer({ loadStory, modelUrl, vision, editor }) {
     cards.forEach((el) => (el.style.display = "none"));
     if (scene >= 5) prepareGift();
     else media.clear();
-    audio.stage(mode);
     labels();
     if (scene === 1 && next.runSnow) act();
   }

@@ -24,11 +24,14 @@ for (const file of ['index.html', 'index-lite.html']) {
           src,
         )
       assert.ok(
-        assets.santa === 'data:image/png;base64,' + readFileSync(assetsDir + 'santa.png', 'base64'),
+        assets.santa === 'data:image/webp;base64,' + readFileSync(assetsDir + 'santa.webp', 'base64'),
       )
+      const song = 'data:audio/mpeg;base64,' + readFileSync(assetsDir + 'snow-letter.mp3', 'base64')
       for (const story of [null, assets.sample]) {
         const page = documentFor(assets, story)
         assert.ok(page.includes(stage))
+        assert.ok(page.includes(song) && page.indexOf(song) === page.lastIndexOf(song))
+        assert.ok(!page.includes('./snow-letter.mp3'))
         assert.ok(page.includes('Content-Security-Policy'))
         assert.ok(!page.includes('src="/src/'))
       }

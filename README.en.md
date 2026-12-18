@@ -4,6 +4,10 @@
 
 Make an interactive Christmas letter to open on Christmas Eve or Christmas morning. Break the wax seal, watch the words turn to snow, explore a photo album on the tree and open a gift delivered by sleigh. Play it on a phone, laptop or living-room projector.
 
+[Open Studio](https://snow-letter.slblog.online/) · [Open Lite](https://snow-letter.slblog.online/lite/)
+
+Use the music button to preview the Snow Letter soundtrack in either editor. The standalone site and exported gifts loop the song when the letter opens. Playback pauses in standby, in a hidden tab or while a gift plays sound, then resumes where it stopped. The song is bundled for offline playback.
+
 | The album | The tree |
 | --- | --- |
 | ![A portrait in the stars](docs/gestures/album.webp) | ![A tree decorated with memories](docs/gestures/tree.webp) |

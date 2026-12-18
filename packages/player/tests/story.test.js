@@ -129,7 +129,7 @@ test("the courier approaches from high up, gives up the parcel before leaving", 
     assert.ok(flight(4.95, x, y)[0] > x);
   }
   assert.equal(anatomy(235, 436), 0); // the new reference has an empty mitten
-  assert.ok(existsSync("assets/santa.png"));
+  assert.ok(existsSync("assets/santa.webp"));
 });
 test("one open, then pages, then a quiet ending unless replay is requested", () => {
   assert.equal(giftAction(5, 0, 2), "open");

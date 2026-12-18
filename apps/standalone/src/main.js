@@ -22,4 +22,4 @@ async function loadStory() {
   story.art = await artwork(story)
   return story
 }
-startPlayer({ loadStory, modelUrl: './santa.png?sleigh', vision })
+startPlayer({ loadStory, modelUrl: './santa.webp?sleigh', vision })

@@ -136,6 +136,12 @@ try {
   await until(ready)
   const inner = 'document.querySelector("iframe").contentDocument'
   await until(inner + '.querySelector("main").dataset.scene==="0"')
+  const previewTrack = inner + '.getElementById("soundtrack")'
+  assert.ok(await run(previewTrack + '.paused'))
+  await click('#sound')
+  await until(previewTrack + '.currentTime > 0.1')
+  await click('#sound')
+  await until(previewTrack + '.paused')
   await shot('desktop')
   await click('#intro')
   await until('document.querySelectorAll("#content img").length===8 && [...document.querySelectorAll("#content img")].every(i=>i.naturalWidth)')
@@ -287,6 +293,8 @@ try {
   await until('getComputedStyle(act).visibility==="visible"')
   await click('#act')
   await until('document.querySelector("main")?.dataset.scene==="1"')
+  await until('soundtrack.currentTime > 0.1')
+  assert.ok(await run('soundtrack.loop && soundtrack.duration > 145 && soundtrack.duration < 146'))
   await shot('result-letter')
   console.log('WebGL', await run('!document.documentElement.classList.contains("simple-mode")'))
   await click('#more')
@@ -352,10 +360,13 @@ try {
   await click('#more')
   await click('#standby')
   await until('sleepScreen.open && !video.srcObject')
+  assert.equal(await run('soundtrack.paused'), true)
+  const pausedAt = await run('soundtrack.currentTime')
   assert.equal(await run('preSleep.readyState'), 'ended')
   await click('#wake')
   await until(activeCamera)
   await until('!sleepScreen.open && stage.dataset.scene==="1"')
+  await until('!soundtrack.paused && soundtrack.currentTime > ' + pausedAt)
   // Use the live gesture input for both passes. A manual stop must not
   // stop that input. An interrupted take must leave earlier videos intact.
   await click('#more')

@@ -1,28 +1,12 @@
-// A celesta with short, slightly inharmonic overtones, over broken chords in 6/8.
-const score = [
-  [50, 57, 66, 78, 81, 85, 0, 83, 81],
-  [47, 54, 62, 78, 0, 76, 74, 0, 0],
-  [43, 50, 59, 71, 74, 78, 81, 0, 78],
-  [45, 52, 61, 76, 0, 0, 0, 73, 74],
-  [54, 57, 62, 76, 78, 81, 85, 0, 88],
-  [47, 54, 62, 86, 0, 85, 83, 0, 78],
-  [43, 50, 59, 79, 81, 83, 0, 81, 76],
-  [45, 52, 61, 78, 0, 76, 74, 0, 0],
-  [43, 50, 59, 86, 0, 85, 81, 79, 0],
-  [50, 57, 66, 78, 0, 74, 69, 0, 0],
-  [40, 47, 55, 71, 76, 79, 83, 0, 81],
-  [45, 52, 61, 85, 0, 81, 76, 0, 0],
-  [47, 54, 62, 78, 81, 86, 90, 0, 88],
-  [43, 50, 59, 86, 0, 83, 81, 79, 0],
-  [45, 52, 61, 78, 76, 73, 69, 0, 73],
-  [50, 57, 66, 74, 0, 0, 0, 0, 0],
-]
-export function music(button, enabled = true) {
+export function music(button, soundtrack, enabled = true) {
   const persist = enabled
   const key = 'snow-letter.music.v1'
   let sleeping = false,
-    timer,
-    mediaPlaying = false
+    mediaPlaying = false,
+    started = false,
+    ctx,
+    mix,
+    chimes
   if (persist) {
     try {
       const saved = localStorage.getItem(key)
@@ -32,16 +16,47 @@ export function music(button, enabled = true) {
       }
     } catch {}
   }
-  let ctx,
-    out,
-    wet,
-    index = 0,
-    next = 0,
-    started = false,
-    scene = 0
-  const tick = 0.294
+
+  // Stream the song. Only the short interaction chimes go through the echo.
+  function unlock() {
+    if (sleeping || !enabled || !window.AudioContext) return
+    if (!ctx) {
+      ctx = new AudioContext()
+      mix = ctx.createGain()
+      mix.gain.value = 0.62
+      mix.connect(ctx.destination)
+      ctx.createMediaElementSource(soundtrack).connect(mix)
+      chimes = ctx.createGain()
+      chimes.connect(mix)
+      const echo = ctx.createDelay()
+      const wet = ctx.createGain()
+      echo.delayTime.value = 0.441
+      wet.gain.value = 0.19
+      chimes.connect(echo).connect(wet).connect(mix)
+    }
+    ctx.resume().catch(() => {})
+  }
+
+  function sync() {
+    const active = enabled && !sleeping && !document.hidden
+    if (!active || mediaPlaying || !started) soundtrack.pause()
+    if (!active) {
+      ctx?.suspend().catch(() => {})
+      return
+    }
+    if (!started && !ctx) return
+    unlock()
+    if (mix) mix.gain.setTargetAtTime(mediaPlaying ? 0 : 0.62, ctx.currentTime, 0.05)
+    if (started && !mediaPlaying && soundtrack.paused) {
+      soundtrack.play().catch((error) => {
+        // A blocked autoplay can be retried directly with the music button.
+        if (error.name !== 'AbortError') button.setAttribute('aria-pressed', 'false')
+      })
+    }
+  }
+
   function note(midi, t, vol, decay = 1.7) {
-    if (!midi || !enabled || !ctx) return
+    if (!midi || !enabled || !ctx || sleeping || mediaPlaying) return
     for (const [mul, level, life] of [
       [1, 1, 1],
       [2.003, 0.25, 0.66],
@@ -54,108 +69,61 @@ export function music(button, enabled = true) {
       g.gain.setValueAtTime(0.00001, t)
       g.gain.exponentialRampToValueAtTime(vol * level, t + 0.012)
       g.gain.exponentialRampToValueAtTime(0.00001, t + decay * life)
-      o.connect(g).connect(out)
+      o.connect(g).connect(chimes)
       o.start(t)
       o.stop(t + decay * life + 0.03)
     }
   }
-  function play() {
-    if (!ctx || !enabled || !started || document.hidden || sleeping || mediaPlaying) return
-    if (next < ctx.currentTime) next = ctx.currentTime + 0.012
-    while (next < ctx.currentTime + 0.18) {
-      const i = index % 6,
-        line = score[Math.floor(index / 6) % score.length]
-      note(line[3 + i], next, 0.093, 2.4)
-      if (i % 2 === 0 || scene >= 2) note(line[[0, 1, 2, 1, 2, 1][i]], next + 0.023, 0.054, 2.5)
-      if (scene >= 2 && i === 0) note(line[0] - 12, next, 0.052, 3.2)
-      next += tick
-      index++
-    }
-  }
-  function unlock() {
-    if (sleeping || !enabled || !window.AudioContext) return
-    if (!ctx) {
-      ctx = new AudioContext()
-      out = ctx.createGain()
-      out.gain.value = 0.62
-      const echo = ctx.createDelay()
-      wet = ctx.createGain()
-      echo.delayTime.value = 0.441
-      wet.gain.value = 0.19
-      out.connect(echo).connect(wet).connect(ctx.destination)
-      out.connect(ctx.destination)
-    }
-    timer ??= setInterval(play, 80)
-    ctx.resume().catch(() => {})
-  }
+
   function chime(notes) {
     if (!ctx || !enabled) return
     notes.forEach((n, i) => note(n, ctx.currentTime + 0.09 * i, 0.065, 1.85))
   }
   function start() {
-    unlock()
     started = true
     button.setAttribute('aria-pressed', String(enabled))
-    play()
+    sync()
   }
   button.onclick = () => {
-    if (button.getAttribute('aria-pressed') !== 'true') {
-      enabled = true
-      start()
-      if (out && !mediaPlaying) out.gain.setTargetAtTime(0.62, ctx.currentTime, 0.05)
-    } else {
-      enabled = false
-      button.setAttribute('aria-pressed', 'false')
-      if (out) out.gain.setTargetAtTime(0, ctx.currentTime, 0.055)
-    }
+    enabled = button.getAttribute('aria-pressed') !== 'true'
+    start()
     if (persist) {
       try {
         localStorage.setItem(key, String(enabled))
       } catch {}
     }
   }
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) ctx?.suspend()
-    else if (enabled && !sleeping) ctx?.resume()
-  })
+  document.addEventListener('visibilitychange', sync)
   return {
     start,
     unlock,
     sleep() {
       sleeping = true
-      clearInterval(timer)
-      timer = null
-      ctx?.suspend().catch(() => {})
+      sync()
     },
     wake() {
       sleeping = false
-      const wanted = button.getAttribute('aria-pressed') === 'true'
-      if (ctx || wanted) unlock()
-      if (wanted && enabled) started = true
+      if (button.getAttribute('aria-pressed') === 'true') started = true
+      sync()
     },
     media(active) {
       mediaPlaying = active
-      if (out) out.gain.setTargetAtTime(active || !enabled ? 0 : 0.62, ctx.currentTime, 0.08)
+      sync()
     },
     record() {
       unlock()
       if (!ctx?.createMediaStreamDestination || !enabled) return null
-      const mix = ctx.createMediaStreamDestination()
-      out.connect(mix)
-      wet.connect(mix)
-      const track = mix.stream.getAudioTracks()[0]
+      const destination = ctx.createMediaStreamDestination()
+      mix.connect(destination)
+      const track = destination.stream.getAudioTracks()[0]
       return {
         track,
         dispose() {
-          out.disconnect(mix)
-          wet.disconnect(mix)
+          mix.disconnect(destination)
           track.stop()
         },
       }
     },
     chime,
-    stage(n) {
-      scene = n
-    },
   }
 }

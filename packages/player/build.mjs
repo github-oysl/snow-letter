@@ -7,7 +7,11 @@ export const templatePath = fileURLToPath(new URL('./index.html', import.meta.ur
 export const fontDirectory = (name) =>
   fileURLToPath(new URL('.', import.meta.resolve('@fontsource/' + name + '/package.json')))
 
-export function playerPage({ policy = '', entry = '<!--CONTENT-->' } = {}) {
+export function playerPage({
+  policy = '',
+  entry = '<!--CONTENT-->',
+  soundtrack = './snow-letter.mp3',
+} = {}) {
   const html = readFileSync(templatePath, 'utf8')
     .replace('<!--OFFLINE_POLICY-->', () => policy)
     .replace(
@@ -16,7 +20,8 @@ export function playerPage({ policy = '', entry = '<!--CONTENT-->' } = {}) {
     )
   if (html.includes('/src/') || !html.includes('<style>') || !html.includes('<!--CONTENT-->'))
     throw Error('Incomplete shared player template')
-  return html.replace('<!--CONTENT-->', () => entry)
+  const audio = `<audio id="soundtrack" preload="none" loop src="${soundtrack}"></audio>`
+  return html.replace('<!--CONTENT-->', () => audio + entry)
 }
 
 // Both distribution formats ship the same classic worker.

@@ -9,6 +9,12 @@ dist/
 /apps/standalone/content/
 /apps/studio/assets/*.png
 /apps/studio/assets/*.jpg
+/apps/studio/assets/*.jpeg
+/apps/studio/assets/*.webp
+*.pem
+*.key
+*.p12
+*.pfx
 .env
 .env.*
 *.local

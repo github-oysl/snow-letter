@@ -39,7 +39,10 @@ const font =
   webfonts +
   `@font-face{font-family:"Great Vibes";src:url(${data(packagePath('great-vibes') + 'files/great-vibes-latin-400-normal.woff2', 'font/woff2')}) format("woff2")}`
 // Use the editor's sample content only. The standalone app may contain private photos.
-const viewer = playerPage({ policy: file('src/offline-policy.html') })
+const viewer = playerPage({
+  policy: file('src/offline-policy.html'),
+  soundtrack: data(assetsDir + 'snow-letter.mp3', 'audio/mpeg'),
+})
 if (!viewer.includes('Content-Security-Policy')) throw Error('Missing offline policy')
 const visionDir = assetsDir + 'vision/'
 const binary = { 'detect.js': gzipSync(await visionWorker()).toString('base64') }
@@ -98,7 +101,7 @@ const resources = {
   ),
   viewer,
   player: await bundle('src/player-entry.js'),
-  santa: data(assetsDir + 'santa.png', 'image/png'),
+  santa: data(assetsDir + 'santa.webp', 'image/webp'),
   licenses,
   config,
   sample,
