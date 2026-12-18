@@ -1,0 +1,106 @@
+<!doctype html>
+<!-- Snow Letter · MPL-2.0 · Source available at https://github.com/github-oysl/snow-letter -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; media-src data: blob:; worker-src blob:; frame-src 'self' about:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#08162c">
+<title>Snow Letter</title>
+<link rel="icon" href="data:,">
+<style>/*CSS*/</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><i data-icon="snow"></i>雪落成信<small>制作工坊</small></div>
+  <nav>
+    <label class="locale"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="uiLang" title="制作页语言" aria-label="制作页语言"></select></label>
+    <button id="intro" aria-label="玩法介绍" title="玩法介绍"><i data-icon="book"></i><span>玩法介绍</span></button>
+    <button id="github" aria-label="GitHub 项目推荐"><i data-icon="github"></i><span>GitHub 项目</span></button>
+    <button id="coffee" aria-label="请我喝咖啡"><i data-icon="coffee"></i><span>请我喝咖啡</span></button>
+    <button id="export"><i data-icon="download"></i>下载成品<span>ZIP</span></button>
+  </nav>
+</header>
+<main>
+  <section id="preview" aria-label="成品预览">
+    <div class="tools">
+      <div class="locale live"><span>成品语言</span><select id="giftLang" title="成品语言" aria-label="成品语言"></select></div>
+      <div>
+        <button id="restart" title="从头预览" aria-label="从头预览"><i data-icon="restart"></i></button>
+        <button id="sound" title="预览音乐" aria-label="预览音乐" aria-pressed="false"><i data-icon="mute"></i></button>
+        <button id="expand" title="放大预览" aria-label="放大预览" aria-pressed="false"><i data-icon="expand"></i></button>
+      </div>
+    </div>
+    <iframe id="stage" title="雪落成信互动预览" allow="camera 'none'; microphone 'none'"></iframe>
+    <div class="switcher" aria-label="预览场景">
+      <button data-scene="0" aria-pressed="true"><i data-icon="envelope"></i>信封</button>
+      <button data-scene="1"><i data-icon="letter"></i>信纸</button>
+      <button data-scene="2"><i data-icon="tree"></i>圣诞树</button>
+      <button data-scene="3"><i data-icon="image"></i>相册</button>
+      <button data-scene="6"><i data-icon="gift"></i>礼物</button>
+    </div>
+  </section>
+  <section id="editor" spellcheck="false" aria-label="编辑内容" inert>
+    <nav id="tabs">
+      <button data-tab="0" aria-pressed="true"><i data-icon="pen"></i>写信</button>
+      <button data-tab="1"><i data-icon="image"></i>照片</button>
+      <button data-tab="2"><i data-icon="gift"></i>礼物</button>
+    </nav>
+    <div class="scroll">
+      <div class="heading"><h1>写一封信</h1><!--STAMP--></div>
+      <section id="letter" class="form">
+        <div class="typeField">
+          <div><label for="heading">封面标题</label><select id="headingFont" aria-label="标题字体" title="标题字体"></select></div>
+          <input id="heading" placeholder="Merry Christmas" maxlength="36" autocomplete="off">
+        </div>
+        <div class="typeField">
+          <div><label for="inscription">信封题字</label><small id="insCount"></small><select id="inscriptionFont" title="题字字体" aria-label="题字字体"></select></div>
+          <input id="inscription" placeholder="For you" maxlength="20" autocomplete="off">
+          <div id="presets" aria-label="常用题字"></div>
+        </div>
+        <div class="typeField">
+          <div><label for="body">信件正文</label><small id="letterCount"></small><select id="bodyFont" aria-label="正文字体" title="正文字体"></select></div>
+          <textarea id="body" placeholder="写下想对 TA 说的话…" rows="7" maxlength="300" spellcheck="false"></textarea>
+          <small id="hint">回车换行，建议写 4 至 7 行，每行约 14 个汉字。</small>
+        </div>
+        <label class="timing"><span><i data-icon="snow"></i>落雪时长<output id="snowValue" for="snow"></output></span>
+          <input type="range" id="snow" min="4" max="60" value="10">
+        </label>
+      </section>
+      <section id="media" class="form" hidden>
+        <div id="uploader">
+          <button id="add" class="drop"><i data-icon="upload"></i><b>选择照片或拖到这里</b><small>JPG、PNG、WebP，支持多选</small></button>
+          <small id="demo"></small>
+        </div>
+        <div id="giftAdd" hidden><button id="addPhoto"><i data-icon="upload"></i>添加媒体</button><button id="addNote"><i data-icon="plus"></i>添加留言</button></div>
+        <small id="giftFormats">照片、动图、MP4、MP3，每次最多 96 MB。Live Photo 请同时选择同名照片和 MOV。</small>
+        <div>
+          <div id="list" aria-label="选择要编辑的内容"></div>
+          <div class="row">
+            <span id="position"></span>
+            <button id="left" aria-label="前移" title="前移"><i data-icon="left"></i></button>
+            <button id="right" aria-label="后移" title="后移"><i data-icon="right"></i></button>
+            <button id="replace">换图</button><button id="delete">移除</button>
+          </div>
+        </div>
+        <label><span id="titleLabel">照片标题</span><input id="title" autocomplete="off" maxlength="28" placeholder="起一个标题（选填）"></label>
+        <label><span id="textLabel">照片描述</span><textarea id="text" rows="3"></textarea><small id="textHint"></small></label>
+        <label class="timing" id="duration"><span>每张照片停留<output id="secondsValue" for="seconds"></output></span><input type="range" id="seconds" min="2" max="60"></label>
+        <input id="files" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+      </section>
+    </div>
+    <footer>
+      <div><i data-icon="lock"></i><div><span id="save">仅保存在此浏览器</span><small>照片和文字不会上传服务器</small></div></div>
+      <button id="reset"><i data-icon="restart"></i>重置</button>
+    </footer>
+  </section>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="modalTitle"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭"><i data-icon="close"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<div id="notice" role="status" hidden></div>
+<script id="heifWorker" type="text/plain"><!--HEIF--></script>
+<!--APP-->
+</body></html>

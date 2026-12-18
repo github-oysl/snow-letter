@@ -1,0 +1,17 @@
+Three.js r169, MIT, see three-license.txt
+Great Vibes (Latin), SIL Open Font License, see font-license.txt
+MediaPipe Tasks Vision 0.10.22-rc.20250304, Apache 2.0, see vision/Apache-2.0.txt
+Hand Landmarker (float16 v1), Google MediaPipe
+https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+The nine sample photographs and the city lights gift were generated with OpenAI image generation for Snow Letter.
+
+Studio typefaces distributed as local WOFF2 files under SIL Open Font License 1.1.
+Great Vibes: https://github.com/googlefonts/great-vibes
+Allura: https://github.com/googlefonts/allura
+LXGW WenKai TC: https://github.com/lxgw/LxgwWenkaiTC
+Klee One: https://github.com/fontworks-fonts/Klee
+Nanum Pen Script: https://github.com/google/fonts/tree/main/ofl/nanumpenscript
+Bundled Fontsource 400 weight files are used without modification. Recipient archives contain rendered text artwork only.
+
+Pose Landmarker Lite (float16 v1), Google MediaPipe
+https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task

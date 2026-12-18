@@ -1,0 +1,187 @@
+<!doctype html>
+<!-- Snow Letter · MPL-2.0 · Source available at https://github.com/github-oysl/snow-letter -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#07172e" />
+    <!--OFFLINE_POLICY-->
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/camera.css" />
+    <link rel="stylesheet" href="/src/hand-debug.css" />
+    <title>Snow Letter</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <main id="stage" aria-label="雪落成信">
+      <canvas id="night"></canvas>
+      <canvas id="galaxy"></canvas>
+      <canvas id="sky"></canvas>
+      <canvas id="magic"></canvas>
+      <canvas id="title" width="1800" height="344" role="img"></canvas>
+      <canvas id="envelope" width="1200" height="810"></canvas>
+      <svg id="crack" viewBox="0 0 1200 810" aria-hidden="true">
+        <path
+          pathLength="1"
+          d="M596 423l-24 -21 8 -15 -37 -20 -2 -26 -38 -33L61 65M596 423l18 26 -16 22 21 25 -6 58M596 423l35 -11 9 -28 24 1 19 -31 50 -13 406 -275"
+        />
+      </svg>
+      <div id="photos"></div>
+      <div id="reveal">
+        <img id="giftImage" alt="礼物照片" />
+        <div id="message"></div>
+        <div id="giftMedia" hidden></div>
+      </div>
+      <div id="tiplight"></div>
+      <header>
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="-14 -14 28 28" id="flake"></svg>
+        </div>
+        <nav>
+          <button id="hints" title="隐藏提示" aria-label="隐藏提示" aria-controls="gestureCue notice playback">
+            <svg aria-hidden="true">
+              <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/>
+              <circle cx="12" cy="12" r="3.25"/>
+              <path class="slash" d="M3 3L21 21"/>
+            </svg>
+          </button>
+          <button
+            id="immersive"
+            aria-label="沉浸模式"
+            title="沉浸模式"
+            aria-pressed="false"
+          >
+            <svg><path d="M3 9V4H9M15 4H21V9M21 15V20H15M9 20H3V15" /></svg>
+          </button>
+          <button
+            id="more"
+            aria-label="更多选项"
+            title="更多选项"
+            aria-controls="options"
+            aria-expanded="false"
+          >
+            <svg>
+              <path
+                d="M4 12h.01M12 12h.01M20 12h.01"
+                style="stroke-width: 3.3"
+              />
+            </svg>
+          </button>
+          <div id="options" hidden>
+            <button id="standby" disabled>
+              <svg><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/><path d="M17 3v6m-3-3h6"/></svg>
+              黑屏待机
+            </button>
+            <button id="visit" hidden>再看圣诞老人</button>
+            <button id="back">返回圣诞树</button>
+            <button id="pick">更换礼物照片</button>
+            <input type="file" accept="image/*" id="upload" hidden />
+            <button id="replay" title="重新播放" aria-label="重新播放">
+              <svg><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6" /></svg>
+              重新播放
+            </button>
+            <button
+              id="sound"
+              aria-label="音乐"
+              title="音乐"
+              aria-pressed="false"
+            >
+              <svg>
+                <path d="M9 17V6l11-2v11M9 10l11-2" />
+                <ellipse cx="6" cy="17.5" rx="3" ry="2.5" />
+                <ellipse cx="17" cy="15.5" rx="3" ry="2.5" />
+              </svg>
+              音乐
+            </button>
+            <button
+              id="camera"
+              aria-label="摄像头手势"
+              title="摄像头手势"
+              aria-pressed="false"
+            >
+              <svg>
+                <path
+                  d="M7.5 12V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-6.5a1.5 1.5 0 0 1 3 0V12 8a1.5 1.5 0 0 1 3 0v6c0 10-9.5 10-13 4.5L3 13a1.6 1.6 0 0 1 2.5-2Z"
+                />
+              </svg>
+              摄像头手势
+            </button>
+            <button id="camSettings" aria-haspopup="dialog" aria-controls="camPanel">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+              摄像头设置
+            </button>
+            <button id="recMenu" aria-haspopup="dialog" aria-controls="recPanel" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>
+              <span>互动录像</span>
+            </button>
+          </div>
+        </nav>
+      </header>
+      <p id="notice" role="status"></p>
+      <div id="gestureCue" role="status" hidden></div>
+      <div id="touchRing" aria-hidden="true" hidden></div>
+      <canvas id="stardust" width="320" height="320" aria-hidden="true" hidden></canvas>
+      <div id="handLights" aria-hidden="true"></div>
+      <div id="caption"><strong></strong><span></span></div>
+      <footer id="playback">
+        <button id="play" aria-label="暂停播放" hidden></button>
+        <div id="track" hidden></div>
+        <button id="act"></button>
+      </footer>
+      <div class="sr" id="reading" aria-live="polite"></div>
+      <button id="recStop" aria-label="停止录像" title="停止录像" hidden><span id="recTime">00:00</span><span class="stopLabel">停止录像</span></button>
+      <dialog id="sleepScreen" aria-label="黑屏待机">
+        <button id="wake" aria-label="轻点或按空格唤醒" autofocus></button>
+      </dialog>
+      <dialog id="recPanel" aria-labelledby="recTitle">
+        <h2 id="recTitle">互动录像</h2>
+        <div id="recOptions">
+          <p>同时录制摄像头原片和动画。动画包含已开启的音乐，不录麦克风。请先征得入镜者同意。</p>
+          <label><input id="recInset" type="checkbox" />在动画右上角加入摄像头小窗</label>
+        </div>
+        <p role="status" id="recNote"></p>
+        <div class="camButtons">
+          <button id="recClose" autofocus>关闭</button>
+          <button id="recStart">开始录像</button>
+        </div>
+        <div id="recFiles"></div>
+      </dialog>
+      <dialog id="camPanel" aria-labelledby="camTitle" data-state="off">
+        <h2 id="camTitle">摄像头设置</h2>
+        <div class="camView">
+          <div id="camFrame">
+            <video id="video" playsinline muted></video>
+            <div id="camMarkers"></div>
+          </div>
+          <span id="camState" role="status">开启后可预览并选择设备</span>
+        </div>
+        <output id="camActual"></output>
+        <label>视频输入<select id="camDevice"></select></label>
+        <label>采集分辨率
+          <select id="camResolution">
+            <option value="auto">自动</option>
+            <option value="480">480p</option>
+            <option value="720">720p HD</option>
+            <option value="1080">1080p Full HD</option>
+            <option value="1440">1440p QHD</option>
+            <option value="2160">2160p 4K</option>
+          </select>
+        </label>
+        <div class="camChecks">
+          <label><input type="checkbox" id="camFar" />远距离手势</label>
+          <label><input type="checkbox" id="camMirror" />水平镜像</label>
+          <label><input type="checkbox" id="camClassic" />旧版单人手势（不锁定）</label>
+        </div>
+        <p id="camGuide"></p>
+        <div class="camButtons">
+          <button id="camPower">开启摄像头</button>
+          <button id="camDone" autofocus>完成</button>
+        </div>
+      </dialog>
+    </main>
+    <!--CONTENT-->
+  </body>
+</html>

@@ -1,0 +1,27 @@
+<svg class="stamp" viewBox="0 0 140 95" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="winter" x2=".25" y2="1"><stop stop-color="#183155"/><stop offset="1" stop-color="#80a0ab"/></linearGradient>
+    <path id="fir" d="M0 0l-4 12 2-1-5 9 3-1-6 10 4-1-6 9h24l-6-9 4 1-6-10 3 1-5-9 2 1z"/>
+    <path id="wave" d="M5 35c24 -11 39 8 65 -3"/>
+  </defs>
+  <g transform="rotate(11 97 46)">
+    <path d="M67 10h60v74H67z" stroke="#decbaa" stroke-width="4" stroke-dasharray="3.6 3.1" fill="#f8ebd3"/>
+    <path d="M69 12h56v70H69z" stroke="#ad9264"/>
+    <path d="M72 15h50v64H72z" fill="url(#winter)"/>
+    <circle cx="106" cy="29" r="7" fill="#ffe4b0"/>
+    <path d="M74 35h3m-1.5-1.5v3m12-11h4m-2-2v4m-6-6h1m14 19h2m-9 0h1m22-21h1m-1 16h1m-36 7h1m15-23h1" stroke="#fffbe0"/>
+    <path d="M72 56l19-21 11 13 7-7 13 11v22H72" fill="#ccdad5"/>
+    <path d="M72 58l19-23-4 11 4-3 10 14 9-15 12 15v13H72" fill="#567184"/>
+    <path d="M72 61q27-8 50-1v19H72" fill="#fff3d6"/>
+    <g fill="#122f44"><use href="#fir" transform="translate(83 31) scale(.9)"/><use href="#fir" transform="translate(75 42) scale(.62)"/><use href="#fir" transform="translate(114 47) scale(.58)"/><use href="#fir" transform="translate(119 38) scale(.75)"/></g>
+    <path d="M91 60l9-8 9 8v8H91" fill="#864435"/><path d="M88 61l12-10 12 10" stroke="#fff1d1" stroke-width="2"/>
+    <path d="M97 61v4m6-4v4" stroke="#ffc359" stroke-width="3"/>
+    <path d="M72 64q22 6 50 2v13H72" fill="#fbf1d9"/>
+    <text x="97" y="76" fill="#465665" font-size="6.5" text-anchor="middle" font-family="Georgia" letter-spacing="1">NOËL</text>
+  </g>
+  <g stroke="#927853" opacity=".66" stroke-width="1.2" transform="rotate(-13 53 43)">
+    <use href="#wave"/><use href="#wave" y="5"/><use href="#wave" y="10"/><use href="#wave" y="15"/>
+    <circle cx="66" cy="42" r="21"/><circle cx="66" cy="42" r="17" stroke-dasharray="1.5 2"/>
+    <path d="M59 31h14m-14 23h14"/>
+  </g>
+</svg>

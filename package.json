@@ -1,0 +1,27 @@
+{
+  "name": "snow-letter",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MPL-2.0",
+  "type": "module",
+  "workspaces": [
+    "packages/player",
+    "apps/standalone",
+    "apps/studio"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @snow-letter/standalone",
+    "build:standalone": "npm run build -w @snow-letter/standalone",
+    "build:studio": "npm run build -w @snow-letter/studio",
+    "build": "npm run build:standalone && npm run build:studio && node scripts/release.mjs",
+    "build:all": "npm run build",
+    "preview": "node scripts/preview.mjs",
+    "test": "npm run build && npm run test --workspaces",
+    "check:browser": "npm run check:browser -w @snow-letter/studio"
+  },
+  "devDependencies": {
+    "fflate": "0.8.2",
+    "prettier": "3.5.3",
+    "vite": "5.4.21"
+  }
+}

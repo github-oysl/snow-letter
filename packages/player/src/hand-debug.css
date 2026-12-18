@@ -1,0 +1,245 @@
+#handDebug {
+  position: absolute;
+  left: max(12px, env(safe-area-inset-left));
+  top: calc(env(safe-area-inset-top) + 12px);
+  width: min(308px, calc(100vw - 24px));
+  max-height: calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
+  overflow: auto;
+  touch-action: pan-y;
+  z-index: 5;
+  cursor: default;
+  font:
+    13px/1.5 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #c9d9eb;
+  background: #08162bf5;
+  border: 1px solid #d1e1ff38;
+  box-shadow: 0 12px 34px #01081475;
+  border-radius: 17px;
+  pointer-events: auto;
+}
+
+.debugBar {
+  display: flex;
+  align-items: center;
+  padding-left: 14px;
+  gap: 10px;
+}
+.debugBar strong {
+  font-size: 14px;
+  color: #ffe6b4;
+}
+#debugCount {
+  color: #b4c6dc;
+  font-size: 12px;
+}
+#debugClose {
+  width: 40px;
+  height: 40px;
+  margin-left: auto;
+}
+#debugClose svg {
+  width: 17px;
+  height: 17px;
+}
+.debugView {
+  background: radial-gradient(ellipse at center, #183255, #071124);
+  margin: 0 10px;
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+}
+#debugImage {
+  display: block;
+  position: static;
+  width: 100%;
+  height: auto;
+  max-height: 30vh;
+  object-fit: contain;
+}
+#debugStart {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  height: 42px;
+  width: 130px;
+  border-radius: 24px;
+  background: #ffe4ad;
+  font-weight: 600;
+  color: #111e33;
+}
+.debugBody {
+  padding: 10px 14px 12px;
+}
+#debugAction {
+  font-size: 16px;
+  color: #fff;
+}
+#debugReason {
+  margin-top: 2px;
+  color: #ffe1a4;
+  min-height: 1.5em;
+}
+.debugMeters {
+  display: flex;
+  gap: 5px;
+  margin: 11px 0;
+  font-size: 11px;
+  color: #b1c5dc;
+}
+.debugMeters div {
+  flex: 1;
+}
+.debugMeters b {
+  display: block;
+  color: #edf3ff;
+  font-size: 12px;
+  font-weight: 500;
+}
+.debugMeters b[data-pass='true'] {
+  color: #83f1d3;
+}
+#debugLast {
+  padding-top: 9px;
+  border-top: 1px solid #ccdeff26;
+  font-size: 12px;
+}
+#stage:has(#handDebug:not([hidden])) header {
+  z-index: 6;
+}
+#stage:has(#handDebug:not([hidden])) .logo {
+  visibility: hidden;
+}
+#options {
+  max-height: 65vh;
+  overflow: auto;
+  touch-action: pan-y;
+}
+@media (max-width: 560px) {
+  #handDebug {
+    top: calc(env(safe-area-inset-top) + 80px);
+    width: min(278px, 94vw);
+    max-height: calc(100% - env(safe-area-inset-top) - 92px);
+  }
+  #debugImage {
+    max-height: 25vh;
+  }
+}
+@media (max-height: 535px) {
+  #handDebug {
+    width: min(260px, 62vw);
+    top: 6px;
+    max-height: calc(100% - 12px);
+    pointer-events: auto;
+  }
+  #debugImage {
+    max-height: 27vh;
+  }
+  .debugBody {
+    padding: 6px 10px;
+  }
+  .debugMeters {
+    margin: 5px 0;
+  }
+  #debugLast {
+    padding-top: 4px;
+  }
+}
+.debugRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+#debugScale {
+  font-size: 11px;
+  color: #a7bad4;
+}
+.waveControls {
+  border-top: 1px solid #ccdeff26;
+  margin-top: 9px;
+}
+.waveControls summary {
+  cursor: pointer;
+  color: var(--gold);
+  font-weight: 600;
+  padding: 9px 0 3px;
+}
+.waveControls summary::marker {
+  color: #deb573;
+}
+.waveControls label {
+  display: grid;
+  grid-template-columns: auto 1fr 49px;
+  align-items: center;
+  gap: 10px;
+  min-height: 35px;
+  font-size: 12px;
+}
+.waveControls input {
+  accent-color: #ffdc99;
+  color-scheme: dark;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  height: 28px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.waveControls output {
+  text-align: right;
+  font-weight: 600;
+  color: #fff4dc;
+}
+.waveButtons {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0;
+}
+.waveButtons button {
+  flex: 1;
+  min-height: 36px;
+  border-radius: 9px;
+  border: 1px solid #a8bfe340;
+}
+#waveSave {
+  background: #ffe4ad;
+  color: #101d30;
+  font-weight: 600;
+}
+#waveStatus {
+  color: #a7bad4;
+  font-size: 11px;
+  text-align: center;
+}
+@media (max-width: 560px) {
+  #handDebug:has(.waveControls[open]) #debugImage {
+    max-height: min(18vh, 154px);
+  }
+}
+@media (max-height: 520px) and (min-width: 650px) {
+  #handDebug:has(.waveControls[open]) {
+    width: min(506px, 76vw);
+    display: grid;
+    grid-template-columns: 44% 56%;
+    align-items: center;
+  }
+  .debugBar {
+    grid-column: 1/-1;
+  }
+  #debugImage {
+    max-height: 56vh;
+  }
+  .waveControls label {
+    min-height: 28px;
+  }
+  .waveButtons {
+    margin: 4px 0;
+  }
+  #waveStatus {
+    line-height: 1.1;
+  }
+  .waveControls summary {
+    padding: 4px 0;
+  }
+}

@@ -1,0 +1,352 @@
+#options {
+  max-height: calc(100dvh - 118px - env(safe-area-inset-top));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+#options #camSettings {
+  white-space: nowrap;
+}
+:is(#camPanel, #recPanel) {
+  width: min(386px, calc(100vw - 28px));
+  max-height: calc(100dvh - 36px);
+  padding: 20px;
+  background: linear-gradient(155deg, #112a47, #071429 76%);
+  color: var(--paper);
+  border: 1px solid #edd1a663;
+  border-radius: 21px;
+  box-shadow: 0 18px 72px #0009;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  cursor: auto;
+  font:
+    14px/1.5 system-ui,
+    sans-serif;
+}
+:is(#camPanel, #recPanel)::backdrop {
+  background: #000818a8;
+  backdrop-filter: blur(5px);
+}
+:is(#camPanel, #recPanel) h2 {
+  margin: 0 0 13px;
+  font:
+    21px/1.35 'Songti SC',
+    serif;
+  color: var(--gold);
+}
+:is(#camPanel, #recPanel) h2::before {
+  content: '✧';
+  padding-right: 9px;
+}
+:is(#camPanel, #recPanel) label {
+  display: block;
+  color: #d6e4f6;
+  margin: 10px 0 0;
+}
+:is(#camPanel, #recPanel) select {
+  display: block;
+  width: 100%;
+  font: inherit;
+  color: var(--paper);
+  background: #07152c;
+  border: 1px solid #b1c3da55;
+  border-radius: 9px;
+  padding: 9px;
+  text-overflow: ellipsis;
+  margin-top: 4px;
+  min-height: 42px;
+}
+:is(#camPanel, #recPanel) .camChecks,
+:is(#camPanel, #recPanel) .camButtons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+:is(#camPanel, #recPanel) .camChecks label {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 36px;
+  cursor: pointer;
+}
+:is(#camPanel, #recPanel) input {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--gold);
+}
+:is(#camPanel, #recPanel) .camView {
+  background: #040e21;
+  border-radius: 12px;
+  overflow: hidden;
+}
+:is(#camPanel, #recPanel) #video {
+  width: 100%;
+  height: clamp(96px, 23vh, 180px);
+  display: block;
+  object-fit: contain;
+}
+:is(#camPanel, #recPanel)[data-state='off'] #video {
+  display: none;
+}
+:is(#camPanel, #recPanel) #camState {
+  display: block;
+  color: #ffe3ad;
+  padding: 9px 12px;
+  text-align: center;
+}
+#camActual {
+  font-size: 12px;
+  color: #c0d5ea;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+#camActual:not(:empty) {
+  display: block;
+  margin-top: 7px;
+}
+#camGuide {
+  margin: 6px 0 16px;
+  color: #bacfe5;
+  font-size: 13px;
+}
+:is(#camPanel, #recPanel) button {
+  border: 1px solid #ffe1a477;
+  border-radius: 30px;
+  min-height: 44px;
+  padding: 6px 12px;
+  flex: 1 auto;
+}
+:is(#camPanel, #recPanel) #camDone {
+  background: var(--gold);
+  color: var(--night);
+  font-weight: 600;
+}
+:is(#camPanel, #recPanel) :focus-visible {
+  outline: 2px solid #ffe1a4;
+  outline-offset: 2px;
+}
+
+#recStop {
+  position: absolute;
+  top: calc(20px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  padding: 10px 15px;
+  gap: 9px;
+  min-height: 42px;
+  border-radius: 24px;
+  border: 1px solid #ffa8a666;
+  font: 14px system-ui;
+  font-variant-numeric: tabular-nums;
+  background: #2b1020ef;
+  color: #ffedcf;
+}
+#recStop::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: #ff6868;
+}
+#recMenu:disabled,
+#camSettings:disabled,
+#recPanel button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#recPanel p {
+  margin: 9px 0 14px;
+  color: #d4e1f4;
+}
+#recPanel #recNote {
+  color: var(--gold);
+}
+#recPanel #recNote:empty {
+  display: none;
+}
+#recPanel label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 17px;
+}
+#recPanel #recStart {
+  background: var(--gold);
+  color: var(--night);
+  font-weight: 600;
+}
+#recFiles section {
+  margin-top: 15px;
+  padding-top: 14px;
+  border-top: 1px solid #ffe1a440;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+#recFiles strong {
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+}
+#recFiles a {
+  grid-column: 1 / -1;
+  color: #fff0ce;
+  text-underline-offset: 4px;
+  padding: 9px 0;
+}
+#recFiles section button {
+  grid-area: 1/2;
+  font-size: 13px;
+  min-height: 34px;
+  padding: 4px 12px;
+}
+@media (max-width: 520px) {
+  #recStop {
+    left: 12px;
+    transform: none;
+  }
+}
+
+#camFrame {
+  position: relative;
+}
+#camMarkers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#camMarkers i, #handLights i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff7db;
+  box-shadow: 0 0 4px #fff, 0 0 12px 5px #ffbb55cc, 0 0 32px 9px #ffb94e75;
+}
+#camMarkers i { background: #89f0ce; box-shadow: 0 0 0 3px #153047; }
+#camMarkers .blocked { background: #ffa962; }
+#handLights, #touchRing {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+}
+#handLights { inset: 0; overflow: hidden; }
+#handLights i {
+  opacity: .52;
+  transition: opacity .14s;
+  will-change: transform;
+}
+#handLights i.near { opacity: 1; }
+#handLights i::before, #handLights i::after {
+  content: "";
+  position: absolute;
+  inset: -11px 5px;
+  background: linear-gradient(transparent, #fff, transparent);
+}
+#handLights i::after { transform: rotate(90deg); }
+#touchRing {
+  transform: translate(-50%, -50%);
+  aspect-ratio: 1;
+}
+/* The object itself remains the target. Preserve the layout of the footer. */
+main.distance #act:not(.replay),
+main:has(#touchRing:not([hidden])) footer {
+  visibility: hidden;
+  opacity: 0;
+}
+.no-hints #touchRing {
+  mix-blend-mode: screen;
+}
+main:not(.no-hints) #touchRing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(#fff0a8 var(--fill), #ffe9b566 0);
+  mask: radial-gradient(closest-side, transparent calc(100% - 4px), black calc(100% - 3px));
+}
+#gestureCue {
+  position: absolute;
+  z-index: 6;
+  top: calc(env(safe-area-inset-top) + max(9%, 72px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 88vw;
+  padding: 9px 18px;
+  font: 500 clamp(14px, 1.8vh, 20px)/1.4 system-ui, sans-serif;
+  color: var(--gold);
+  background: #05162eef;
+  border: 1px solid #ffe3a858;
+  border-radius: 24px;
+  box-shadow: 0 4px 20px #0003;
+  text-align: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+#gestureCue::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--gold);
+  transform: scaleX(var(--completion, 0));
+  transform-origin: left;
+}
+main:has(#gestureCue:not([hidden])) #notice { visibility: hidden; }
+
+main[data-scene="2"]:has(#touchRing:not([hidden])) #notice {
+  top: auto;
+  bottom: max(96px, 14vh);
+}
+
+#stardust {
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  aspect-ratio: 1;
+  mix-blend-mode: screen;
+}
+.distance #stardust {
+  width: min(96vw, 84vh);
+  left: 50%;
+}
+.no-hints #handLights i {
+  width: 7px;
+  height: 7px;
+  opacity: .42;
+  box-shadow: 0 0 6px 2px #ffdf98b3, 0 0 16px 5px #ffba534a;
+}
+.no-hints #handLights i.near {
+  opacity: .95;
+}
+.no-hints #handLights i::before,
+.no-hints #handLights i::after {
+  inset: -8px 3px;
+}
+/* The red stop control remains available during a take. */
+.no-hints #recStop {
+  left: max(12px, env(safe-area-inset-left));
+  transform: none;
+}
+.no-hints #recStop:not(:hover, :focus-visible) {
+  min-width: 44px;
+  background: transparent;
+  border-color: transparent;
+}
+.no-hints #recStop:not(:hover, :focus-visible) span {
+  display: none;
+}
+.no-hints #recStop::before {
+  box-shadow: 0 0 8px #e5334e99;
+}
+@media (max-width: 640px) {
+  #recStop .stopLabel {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #handLights i { transition: none; }
+}

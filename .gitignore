@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.DS_Store
+
+/releases/
+
+# Local work and generated preview captures
+/apps/*/previews/
+/apps/standalone/content/
+/apps/studio/assets/*.png
+/apps/studio/assets/*.jpg
+.env
+.env.*
+*.local
