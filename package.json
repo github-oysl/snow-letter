@@ -12,6 +12,7 @@
   "scripts": {
     "dev": "npm run dev -w @snow-letter/standalone",
     "build:standalone": "npm run build -w @snow-letter/standalone",
+    "build:pages": "npm run build -w @snow-letter/studio -- --pages && npm run check:pages -w @snow-letter/studio",
     "build:studio": "npm run build -w @snow-letter/studio",
     "build": "npm run build:standalone && npm run build:studio && node scripts/release.mjs",
     "build:all": "npm run build",

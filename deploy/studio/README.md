@@ -26,3 +26,17 @@ test -s releases/VERSION/index.html && test -s releases/VERSION/lite/index.html 
 Build and deploy the editor independently of the blog. Start from a clean checkout and run `npm ci`, then `bash deploy/studio/publish.sh SSH_ALIAS`. Use a trusted SSH host with noninteractive sudo for release installation. The script checks both HTML files and the documentation before switching the current symlink. It never uploads the standalone site's private content.
 
 Install the Nginx HTTP template once with your hostname. Check the configuration with `nginx -t` before reloading. Point DNS to the server and enable TLS through your certificate manager before sharing the URL. Keep the server's TLS configuration on future updates. Test both `/` and `/lite/`. Roll back by switching the symlink to a verified earlier release.
+
+## Cloudflare Pages 完整版
+
+[打开 Pages 工坊](https://snow-letter-studio-51n.pages.dev/)。这个项目使用 Direct Upload。推送 GitHub 后需另行发布。它和腾讯云上的工坊地址不同，浏览器保存的草稿不会跨域同步。
+
+1. 在仓库根目录执行 `npm ci` 和 `npm run build:pages`。构建会对照完整离线版校验播放器、音乐和手势模型。
+2. 将 `releases/snow-letter-pages.zip` 解压到空目录。进入 Pages 项目，创建生产部署，选择 **folder** 上传解压出的文件夹。确保 `index.html`、`_headers` 和 `static/` 直接位于所选目录下。整个 ZIP 超过控制台的单文件限制，请按文件夹上传。
+3. 首次打开后验证信封预览、音乐、普通导出与手势导出。检查解压后的礼物断网可拆信。仅在需要时下载字体、配乐、HEIF 解码器和手势资源。编辑器在本地打包，制作时请保持联网。
+
+需要断网制作时，请使用 `npm run build` 生成的独立工坊 ZIP。不要将包含私人作品的目录、整个仓库或整个 `releases/` 上传到 Pages。
+
+### Cloudflare Pages in English
+
+Build with `npm ci` and `npm run build:pages`. Extract `releases/snow-letter-pages.zip` to an empty directory. In the Direct Upload project, upload that directory with `index.html` at its root. Git pushes do not trigger deployment. The online editor downloads packaged assets on demand. Exported gifts work offline. Drafts stay in the browser under the origin where they were created.

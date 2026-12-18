@@ -1,3 +1,4 @@
+import { offlineResources } from './online.js'
 import { upgradeSamples } from './upgrade-samples.js'
 import { giftGroups, giftFile } from './gift-files.js'
 import { t, setLanguage } from './i18n.js'
@@ -6,6 +7,7 @@ import { lines, storyFor, validate, documentFor } from './model.js'
 import { openStore, jpeg } from './local.js'
 const $ = (id) => document.getElementById(id)
 const { assets } = window
+const hasVision = Boolean(assets.online?.vision || $('vision').textContent)
 import { names, detect } from '@snow-letter/player/dictionary'
 import {
   sample as makeSample,
@@ -404,7 +406,7 @@ $('intro').onclick = () => {
   add('p', t('写一封信，放入照片和礼物，下载后在电脑或投影上播放。'))
   add(
     'p',
-    $('vision').textContent
+    hasVision
       ? t('下载时勾选摄像头手势，打开成品后从右上角开启。投影时在摄像头设置中选择远距离手势。')
       : t('轻量版支持点击和滑动。使用下列手势需要完整版工坊。'),
   ).className = 'guideNote'
@@ -553,7 +555,7 @@ $('export').onclick = () => {
   camera.type = 'checkbox'
   camera.id = 'includeVision'
   camera.checked = false
-  label.hidden = !$('vision').textContent
+  label.hidden = !hasVision
   label.append(t('包含摄像头手势功能（约增加 17 MB）'))
   add('small', t('仅在本机打包，ZIP 未加密。请只与想分享的人传送文件。'))
   const confirm = add('button', t('生成并下载 ZIP'))
@@ -579,7 +581,20 @@ async function pack(vision) {
     story.art = Object.fromEntries(
       Object.entries(layers).map(([key, canvas]) => [key, canvas.toDataURL()]),
     )
-    const html = documentFor(assets, story, vision ? $('vision').textContent : '')
+    let viewer = assets.viewer
+    let models = vision ? $('vision').textContent : ''
+    if (assets.online) {
+      try {
+        tell(t('正在下载离线素材…'), 0)
+        const embedded = await offlineResources(assets, vision)
+        viewer = embedded.viewer
+        models = embedded.vision
+        tell(t('正在浏览器中打包…'), 0)
+      } catch {
+        return finish(t('素材下载失败，请检查网络后重试。'))
+      }
+    }
+    const html = documentFor({ ...assets, viewer }, story, models)
     url = URL.createObjectURL(new Blob([assets.worker], { type: 'text/javascript' }))
     worker = new Worker(url)
     worker.onerror = fail
@@ -632,7 +647,11 @@ async function init() {
   }
   $('giftLang').value = draft.language
   render()
-  $('stage').srcdoc = documentFor(assets)
+  // Only the online preview needs a same-origin MP3. Exports keep their offline policy.
+  const viewer = assets.online
+    ? assets.viewer.replace('media-src blob:', "media-src 'self' blob:")
+    : assets.viewer
+  $('stage').srcdoc = documentFor({ ...assets, viewer })
   $('export').disabled =
     $('expand').disabled =
     $('uiLang').disabled =

@@ -125,6 +125,8 @@ JPG、PNG、WebP，支持多选|JPG、PNG、WebP，可多選|JPG, PNG or WebP ·
 包含摄像头手势功能（约增加 17 MB）|包含相機手勢功能（約增加 17 MB）|Include camera gestures (adds about 17 MB)|カメラ操作を含める（約 17 MB 増加）|카메라 동작 인식 포함 (약 17 MB 추가)
 仅在本机打包，ZIP 未加密。请只与想分享的人传送文件。|僅在本機打包，ZIP 未加密。請只與指定的收件人分享。|Packed locally. The ZIP is unencrypted, so share it privately.|端末内で作成します。ZIP は暗号化されないため、送る相手にご注意ください。|기기에서 압축합니다. ZIP은 암호화되지 않으니 받을 분에게만 보내 주세요.
 生成并下载 ZIP|產生並下載 ZIP|Create and download ZIP|ZIP を作成して保存|ZIP 만들고 다운로드
+正在下载离线素材…|正在下載離線素材…|Downloading offline assets…|オフライン素材をダウンロード中…|오프라인 리소스를 다운로드하는 중…
+素材下载失败，请检查网络后重试。|素材下載失敗，請檢查網路後重試。|Could not download assets. Check your connection and try again.|素材をダウンロードできません。接続を確認して再試行してください。|리소스를 다운로드할 수 없습니다. 인터넷 연결을 확인하고 다시 시도하세요.
 正在浏览器中打包…|正在瀏覽器中打包…|Packing in your browser…|ブラウザで作成中…|브라우저에서 압축 중…
 打包失败，请尝试关闭手势功能或减少照片数量。|打包失敗，請嘗試關閉手勢功能或減少相片數量。|Could not create the ZIP. Try fewer photos or turn off gestures.|ZIP を作成できません。写真を減らすかジェスチャーをオフにしてください。|압축하지 못했습니다. 사진을 줄이거나 동작 인식을 꺼 주세요.
 成品已打包，解压后打开 index.html 即可观看。|作品已打包，解壓縮後開啟 index.html 即可觀看。|ZIP ready. Unzip and open index.html to view.|作成しました。解凍して index.html を開いてください。|압축이 끝났습니다. 압축을 풀고 index.html을 열어 주세요.

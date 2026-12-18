@@ -108,24 +108,29 @@ const resources = {
   worker: await bundle('src/pack.js'),
 }
 const app = await bundle('src/app.js')
-const template = file('src/index.html')
-  .replace('/*CSS*/', () => font + file('src/style.css'))
-  .replace('<!--STAMP-->', () => file('src/stamp.svg'))
-  .replace(
-    '<!--APP-->',
-    () =>
-      `<script type="application/json" id="vision"><!--MODEL--></script><script>window.assets=${json(resources)};\n${app}</script>`,
-  )
+const template = (css, assets) =>
+  file('src/index.html')
+    .replace('/*CSS*/', () => css + file('src/style.css'))
+    .replace('<!--STAMP-->', () => file('src/stamp.svg'))
+    .replace(
+      '<!--APP-->',
+      () =>
+        `<script type="application/json" id="vision"><!--MODEL--></script><script>window.assets=${json(assets)};\n${app}</script>`,
+    )
 mkdirSync('dist', { recursive: true })
-writeFileSync(
-  'dist/licenses.txt',
+const studioLicenses =
   licenses +
-    '\n\nlibheif-js 1.23.7, LGPL-3.0, https://github.com/catdad-experiments/libheif-js and https://github.com/strukturag/libheif\n' +
-    file(new URL('LICENSE', heifDir)),
-)
+  '\n\nlibheif-js 1.23.7, LGPL-3.0, https://github.com/catdad-experiments/libheif-js and https://github.com/strukturag/libheif\n' +
+  file(new URL('LICENSE', heifDir))
+writeFileSync('dist/licenses.txt', studioLicenses)
+if (process.argv.includes('--pages')) {
+  const { buildPages } = await import('./pages.mjs')
+  buildPages({ resources, font, binary, heifWorker, template, licenses: studioLicenses })
+}
+const offline = template(font, resources)
 writeFileSync('dist/README.txt', studioGuide)
 for (const lite of [true, false]) {
-  const html = template
+  const html = offline
     .replace('<!--MODEL-->', () => (lite ? '' : json(binary)))
     .replace('<!--HEIF-->', () => (lite ? '' : heifWorker.replace(/<\/script/gi, '<\\/script')))
   const suffix = lite ? '-lite' : ''

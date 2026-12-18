@@ -1,3 +1,4 @@
+import { resource } from './online.js'
 import { t } from './i18n.js'
 // Persist the text separately so typing does not re-write every JPEG.
 export async function openStore() {
@@ -69,7 +70,10 @@ export async function openStore() {
   }
 }
 async function decodeHeif(file) {
-  const code = document.getElementById('heifWorker').textContent
+  const heif = window.assets?.online?.heif
+  const code = heif
+    ? await (await resource(heif)).text()
+    : document.getElementById('heifWorker').textContent
   if (!code) throw Error()
   const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }))
   let worker, timer
