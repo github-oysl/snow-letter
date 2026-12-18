@@ -4,7 +4,9 @@
 
 Make an interactive Christmas letter to open on Christmas Eve or Christmas morning. Break the wax seal, watch the words turn to snow, explore a photo album on the tree and open a gift delivered by sleigh. Play it on a phone, laptop or living-room projector.
 
-[Open Studio](https://snow-letter.slblog.online/) · [Open Lite](https://snow-letter.slblog.online/lite/)
+**[Open Studio · International (Cloudflare)](https://snow-letter-studio-51n.pages.dev/)** | **[Mainland China (Tencent Cloud)](https://snow-letter.slblog.online/)** | [Lite](https://snow-letter.slblog.online/lite/)
+
+Both regions offer the full editor. To resume a draft, use the same browser and site where you started it.
 
 Use the music button to preview the Snow Letter soundtrack in either editor. The standalone site and exported gifts loop the song when the letter opens. Playback pauses in standby, in a hidden tab or while a gift plays sound, then resumes where it stopped. The song is bundled for offline playback.
 
@@ -14,7 +16,7 @@ Use the music button to preview the Snow Letter soundtrack in either editor. The
 
 ## Make a gift
 
-1. Unzip a Studio build and open `index.html`. Choose the editor language in the top bar and the recipient's language above the preview. The two settings are independent.
+1. Open Studio above or unzip an offline build and open `index.html`. Choose the editor language in the top bar and the recipient's language above the preview. The two settings are independent.
 2. Write the letter, replace the example album and add gifts. Gifts can include a photo, animated image, MP4, MP3 or note. To import a Live Photo, select a matching JPEG or HEIC and MOV together. Use the full editor for built-in HEIC decoding. Check video compatibility on the playback device.
 3. Export a ZIP. In the full editor, select camera gestures if desired. The recipient unzips the gift and opens `index.html` in desktop Chrome. Even gesture-enabled gifts work offline with no server. Allow camera access when prompted. If the browser blocks local files from using the camera, try localhost or HTTPS.
 4. For a surprise, open the scene you want, hide hints with the eye button, then choose **Blackout standby**. Tap or press Space to resume. Standby stops rendering and releases the camera. Stop recording before entering standby.

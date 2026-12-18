@@ -1,6 +1,8 @@
 # 雪落成信 · 制作工坊
 
-[打开完整版](https://snow-letter.slblog.online/) · [打开轻量版](https://snow-letter.slblog.online/lite/)
+**[在线演示 · 中国大陆（腾讯云）](https://snow-letter.slblog.online/)**　|　**[Live Demo · International (Cloudflare)](https://snow-letter-studio-51n.pages.dev/)**　|　[轻量版](https://snow-letter.slblog.online/lite/)
+
+腾讯云和 Cloudflare 都提供完整版制作工坊。草稿保存在当前浏览器中，继续编辑时请使用原来的网址。
 
 点击预览区的音乐按钮试听《雪落成信》。新导出的礼物包含整首配乐，默认拆信后播放。旧 ZIP 保持原有配乐，需要新曲时可从草稿重新导出。
 

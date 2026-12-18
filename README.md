@@ -4,7 +4,9 @@
 
 为平安夜（Christmas Eve）或圣诞节（Christmas）准备一份可以在客厅投影上拆开的礼物。用[制作工坊](apps/studio/README.md)写信、选照片，藏进一段视频或一首歌。下载作品后，收礼人可以用手势、鼠标或触屏拆信，让文字化成雪，长成圣诞树，再翻看回忆、打开雪橇送来的礼盒。
 
-[在线制作](https://snow-letter.slblog.online/) · [轻量版](https://snow-letter.slblog.online/lite/)
+**[在线演示 · 中国大陆（腾讯云）](https://snow-letter.slblog.online/)**　|　**[Live Demo · International (Cloudflare)](https://snow-letter-studio-51n.pages.dev/)**　|　[轻量版](https://snow-letter.slblog.online/lite/)
+
+腾讯云和 Cloudflare 都提供完整版制作工坊。草稿保存在当前浏览器中，继续编辑时请使用原来的网址。
 
 两版工坊预览默认静音，点击音乐按钮可试听《雪落成信》。独立站和新导出的礼物在拆信时开始循环播放。切到后台、待机或播放有声礼物时暂停，恢复后从原处继续。配乐随作品一起打包，可离线播放。
 
