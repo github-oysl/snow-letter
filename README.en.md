@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · English · [繁體中文・日本語・한국어](docs/start.md)
 
-Make an interactive Christmas letter for a phone, laptop or living-room projector. Break the wax seal, watch the words turn to snow, explore a photo album on the tree and open a gift delivered by sleigh.
+Make an interactive Christmas letter to open on Christmas Eve or Christmas morning. Break the wax seal, watch the words turn to snow, explore a photo album on the tree and open a gift delivered by sleigh. Play it on a phone, laptop or living-room projector.
 
 | The album | The tree |
 | --- | --- |
