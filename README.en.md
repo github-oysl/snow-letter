@@ -39,3 +39,7 @@ npm run preview
 ## License
 
 Original code is covered by [MPL-2.0](LICENSE). When distributing builds, retain the notices and give recipients access to the corresponding source of the covered files, including your changes. For forks, update the source links in [NOTICE](NOTICE) and the HTML templates. Users retain their rights to personal letters and media. Third-party components retain their own licenses.
+
+## Host Studio on its own domain
+
+See the [Nginx configuration and deployment guide](deploy/studio/README.md). Serve the full editor at `/` and Lite at `/lite/`. Exported gifts still open offline.

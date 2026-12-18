@@ -103,3 +103,7 @@ npm run preview
 ## 许可证
 
 项目原创代码采用 [Mozilla Public License 2.0](LICENSE)。分发时请保留许可声明，并告知接收者如何获得所分发版本中受 MPL 保护的文件源码，包括对这些文件的修改。若使用自己的分支发布，请更新 [NOTICE](NOTICE) 和 HTML 模板中的源码地址。用户提供的信件、照片和影音不属于播放器源码。第三方字体、库、识别模型等沿用各自的许可，详见[组件说明](apps/studio/assets/credits.txt)和分发包中的许可文件。
+
+## 独立部署制作工坊
+
+[部署说明](deploy/studio/README.md)提供独立子域名的 Nginx 配置、按版本更新和回滚步骤。根路径提供完整版，`/lite/` 提供轻量版。只部署制作工坊与公开示例，收件人仍可离线打开导出的 HTML。
